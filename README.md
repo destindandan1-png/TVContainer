@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="TVContainer/Artwork/TVContainerIcon.jpg" width="240" alt="TVContainer app logo">
+  <img  src="TVContainer/Artwork/TVContainerIcon.jpg" width="240" alt="TVContainer app logo">
 </p>
 
 # TVContainer
