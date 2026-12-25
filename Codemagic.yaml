@@ -1,0 +1,31 @@
+workflows:
+  tvcontainer-build:
+    name: Build TVContainer IPA
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Install XcodeGen
+        script: brew install xcodegen
+      - name: Generate Xcode Project
+        script: xcodegen generate
+      - name: Build Unsigned tvOS App
+        script: |
+          xcodebuild build \
+            -project TVContainer.xcodeproj \
+            -scheme TVContainer \
+            -configuration Release \
+            -sdk appletvos \
+            -destination 'generic/platform=tvOS' \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            -derivedDataPath build
+      - name: Package IPA
+        script: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-appletvos/*.app Payload/
+          zip -r TVContainer.ipa Payload
+    artifacts:
+      - TVContainer.ipa
