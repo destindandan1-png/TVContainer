@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   receiver-tests:
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -27,7 +27,7 @@ jobs:
         run: bash tests/test_receiver.sh
 
   download-tests:
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: Test download progress, byte totals, errors, and cancellation
@@ -44,7 +44,7 @@ jobs:
           - configuration: Debug
             suffix: '-debug'
             ipa: TVContainer-Debug.ipa
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -89,7 +89,7 @@ jobs:
           if-no-files-found: error
 
   archive-tests:
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: Test IPA extraction
@@ -112,7 +112,7 @@ jobs:
           build/exec-patch-test
 
   bundle-tests:
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
         with:
